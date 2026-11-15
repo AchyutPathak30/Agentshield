@@ -1,0 +1,15 @@
+[project]
+name = "agentshield"
+version = "0.1.0"
+description = "Security shield layer for AI agents — policy gateway, input/output guards, and tamper-evident audit log"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.110,<1",
+    "uvicorn>=0.27,<1",
+    "presidio-analyzer>=2.2,<3",
+    "pytest>=8,<10",
+]
+
+[tool.pytest.ini_options]
+pythonpath = [".", ".."]
+testpaths = ["tests"]
