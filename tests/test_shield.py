@@ -48,10 +48,20 @@ def test_audit_tamper_and_checkpoint(audit, context, gateway):
     gateway.execute({'name':'fetch_customer','arguments':{'customer_id':'alice'}},context)
     head = audit.verify()['head']
     gateway.execute({'name':'fetch_customer','arguments':{'customer_id':'alice'}},context)
-    with sqlite3.connect(audit.path) as db: db.execute('DELETE FROM events WHERE seq=2')
+    conn = sqlite3.connect(audit.path)
+    try:
+        conn.execute('DELETE FROM events WHERE seq=2')
+        conn.commit()
+    finally:
+        conn.close()
     assert audit.verify()['head'] == head
     with pytest.raises(ValueError): audit.verify(expected_head='f' * 64)
-    with sqlite3.connect(audit.path) as db: db.execute("UPDATE events SET payload='{}' WHERE seq=1")
+    conn = sqlite3.connect(audit.path)
+    try:
+        conn.execute("UPDATE events SET payload='{}' WHERE seq=1")
+        conn.commit()
+    finally:
+        conn.close()
     with pytest.raises(ValueError): audit.verify()
     with pytest.raises(ValueError): gateway.execute({'name':'fetch_customer','arguments':{'customer_id':'alice'}},context)
 

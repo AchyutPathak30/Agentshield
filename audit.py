@@ -1,4 +1,5 @@
 import hashlib, hmac, json, sqlite3
+from contextlib import contextmanager
 from datetime import datetime, timezone
 
 class AuditLog:
@@ -6,12 +7,20 @@ class AuditLog:
         if len(key) < 32:
             raise ValueError('Audit key must contain at least 32 bytes')
         self.path, self.key = str(path), key
-        with sqlite3.connect(self.path) as db:
+        with self._connect() as db:
             db.execute('CREATE TABLE IF NOT EXISTS events (seq INTEGER PRIMARY KEY, payload TEXT NOT NULL, prev_hash TEXT NOT NULL, event_hash TEXT NOT NULL)')
+    @contextmanager
+    def _connect(self, timeout=10):
+        db = sqlite3.connect(self.path, timeout=timeout)
+        try:
+            with db:
+                yield db
+        finally:
+            db.close()
     def _hash(self, seq, payload, prev):
         return hmac.new(self.key, f'{seq}\n{prev}\n{payload}'.encode(), hashlib.sha256).hexdigest()
     def append(self, event):
-        with sqlite3.connect(self.path, timeout=10) as db:
+        with self._connect(timeout=10) as db:
             db.execute('BEGIN IMMEDIATE')
             rows = db.execute('SELECT seq,payload,prev_hash,event_hash FROM events ORDER BY seq').fetchall()
             self._verify_rows(rows)
@@ -30,12 +39,12 @@ class AuditLog:
             prev = digest
         return {'count': len(rows), 'head': prev}
     def verify(self, expected_head=None):
-        with sqlite3.connect(self.path) as db:
+        with self._connect() as db:
             result = self._verify_rows(db.execute('SELECT seq,payload,prev_hash,event_hash FROM events ORDER BY seq').fetchall())
         if expected_head is not None and not hmac.compare_digest(expected_head, result['head']):
             raise ValueError('Audit checkpoint mismatch')
         return result
     def events(self):
-        with sqlite3.connect(self.path) as db:
+        with self._connect() as db:
             rows = db.execute('SELECT payload,prev_hash,event_hash FROM events ORDER BY seq').fetchall()
         return [{**json.loads(p), 'prev_hash': prev, 'event_hash': digest} for p, prev, digest in rows]
