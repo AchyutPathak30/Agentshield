@@ -59,3 +59,10 @@
 - Gate: Smoke test with `pytest.importorskip("streamlit")` passes without error; dashboard renders valid components.
 - Iterations: 2 runs (fixed line length and import ordering in test_dashboard).
 - Status: Phase 7 complete and verified. Streamlit dashboard AppTest smoke test passed with 0 exceptions, ruff clean.
+
+---
+## Phase 8: Real-LLM Adapter
+- Goal: Implement `src/agentshield/real_llm.py` conforming to `BaseLLM` protocol using an OpenAI-compatible HTTP client with timeouts and exponential backoff retries.
+- Gate: Unit tests using mock/fake HTTP transport (httpx.MockTransport) verify retries, JSON parsing, and fallback behaviors without real network calls; never invoked by `make verify`.
+- Iterations: 2 runs (fixed url path assertion in mock transport test).
+- Status: Phase 8 complete and verified. Real-LLM client tested with fake transports, retry backoff verified, 0 network calls.

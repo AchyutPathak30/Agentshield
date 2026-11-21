@@ -36,7 +36,7 @@
   - Interactive dashboard visualizing scorecard, attack breakdown, explanations, and latency
   - Pytest smoke tests (optional import handling)
   - Local screenshot generation if browser tool is active
-- [ ] **Phase 8: Real-LLM Adapter**
+- [x] **Phase 8: Real-LLM Adapter**
   - OpenAI-compatible HTTP client conforming to LLM Protocol
   - Env configuration (`LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`), timeouts, backoff retries
   - Tested strictly with mock/fake HTTP transport (never called by default verify)
