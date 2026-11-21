@@ -52,3 +52,10 @@
 - Gate: Tests verify every block in `ON_FULL` produces an explanation and audit log integrity verification succeeds.
 - Iterations: 2 runs (fixed unused import in test_explain).
 - Status: Phase 6 complete and verified. Non-empty explanations for all blocks, audit chain verification passed with tamper detection.
+
+---
+## Phase 7: Streamlit Dashboard
+- Goal: Implement `src/agentshield/dashboard/app.py` reading `results/scorecard.json` displaying before/after ASR chart, per-attack breakdown, latency, and interactive security explanation viewer.
+- Gate: Smoke test with `pytest.importorskip("streamlit")` passes without error; dashboard renders valid components.
+- Iterations: 2 runs (fixed line length and import ordering in test_dashboard).
+- Status: Phase 7 complete and verified. Streamlit dashboard AppTest smoke test passed with 0 exceptions, ruff clean.

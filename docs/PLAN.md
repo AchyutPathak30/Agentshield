@@ -32,7 +32,7 @@
   - Human-readable block and approval explanation generator
   - HMAC-chained audit log verifier
   - Gate: all blocked actions have non-empty explanations; audit integrity verified
-- [ ] **Phase 7: Streamlit Dashboard**
+- [x] **Phase 7: Streamlit Dashboard**
   - Interactive dashboard visualizing scorecard, attack breakdown, explanations, and latency
   - Pytest smoke tests (optional import handling)
   - Local screenshot generation if browser tool is active
