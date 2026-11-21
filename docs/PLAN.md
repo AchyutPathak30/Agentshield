@@ -45,7 +45,7 @@
   - `docs/THREAT_MODEL.md` mapping to OWASP LLM and Agentic Top 10
   - `docs/INTEGRATION_NOTES.md` detailing findings for teammate Achyut
   - `Makefile` and `.github/workflows/ci.yml` (local only)
-- [ ] **Definition of Done Verification**
+- [x] **Definition of Done Verification**
   - Clean `make verify` passes twice consecutively with identical metric outputs
   - Git remote verification (`git remote -v` empty) and clean log
   - Walkthrough artifact generated

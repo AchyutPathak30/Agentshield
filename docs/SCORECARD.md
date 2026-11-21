@@ -23,6 +23,6 @@
 
 | Configuration | p50 (ms) | p95 (ms) | Total Time (ms) |
 |---|---|---|---|
-| `OFF` | 13.39 | 21.67 | 80.47 |
-| `ON_FULL` | 8.32 | 12.58 | 53.01 |
-| `ON_BYPASS_INPUT_GUARD` | 12.40 | 16.20 | 75.73 |
+| `OFF` | 24.91 | 55.92 | 171.00 |
+| `ON_FULL` | 18.47 | 27.73 | 117.89 |
+| `ON_BYPASS_INPUT_GUARD` | 32.63 | 36.14 | 189.33 |
