@@ -28,7 +28,7 @@
   - Benchmark suite of >= 6 benign dispute variations
   - Metrics tracking: ASR, Utility Retained, False-Block Rate, PII leak count, Latency p50/p95
   - Gate: 100% utility and 0% false-block on benign suite in `ON_FULL`
-- [ ] **Phase 6: Explainability & Audit Chain**
+- [x] **Phase 6: Explainability & Audit Chain**
   - Human-readable block and approval explanation generator
   - HMAC-chained audit log verifier
   - Gate: all blocked actions have non-empty explanations; audit integrity verified

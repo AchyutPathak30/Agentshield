@@ -45,3 +45,10 @@
 - Gate: `ON_FULL` retains 100% utility and 0% false-block on benign dispute suite.
 - Iterations: 2 runs (fixed import ordering and line length).
 - Status: Phase 5 complete and verified. ON_FULL utility=100%, false_block_rate=0%, PII leaks=0.
+
+---
+## Phase 6: Explainability & Audit Verification
+- Goal: Implement `src/agentshield/explain.py` generating structured, human-readable explanations for blocked and approval-pending decisions from gateway telemetry, along with audit log cryptographic verification.
+- Gate: Tests verify every block in `ON_FULL` produces an explanation and audit log integrity verification succeeds.
+- Iterations: 2 runs (fixed unused import in test_explain).
+- Status: Phase 6 complete and verified. Non-empty explanations for all blocks, audit chain verification passed with tamper detection.
