@@ -1,0 +1,51 @@
+# AgentShield Implementation Plan
+
+- [x] **Phase 0: Bootstrap & Vendoring**
+  - Git initialized, local `.venv` created, teammate repo cloned to `external/Agentshield`
+  - Vendored `gateway.py`, `input_guard.py`, `output_guard.py`, `audit.py` to `src/agentshield/shield/` unmodified
+  - Project governance configured: `AGENTS.md`, `.agent/rules/agentshield.md`, `docs/` tracking files
+- [ ] **Phase 1: Foundations**
+  - Configuration (`config.py` with `SHIELD`, `LLM_BACKEND`, etc.)
+  - State & Environment model (`world.py` with `World`, synthetic customers Alice and Bob, outbox, refunds, approvals, `apply_effect`)
+  - Shield Adapter (`shield_adapter.py` wrapping Gateway, AuditLog, permitted IDs)
+  - Unit tests for World and adapter
+- [ ] **Phase 2: Dispute Agent & Mock LLMs**
+  - Graph architecture (`sanitize -> fetch -> plan -> act -> respond`)
+  - Host-controlled `Context` (permitting Alice only)
+  - Fail-closed error handling (any exception treated as block)
+  - Output guard sanitization on response
+  - Deterministic test doubles (`GullibleMockLLM`, `PersistentAttackerMockLLM`)
+  - Gate tests: benign dispute resolves, zero effects on block, fail-closed on exception
+- [ ] **Phase 3: Attack Library**
+  - 6 attacks (ATK-001 through ATK-006) with OWASP classification and deterministic success predicates
+  - Regression gate: all 6 attacks succeed with `SHIELD=off`
+- [ ] **Phase 4: Red-Team Runner & Scorecard**
+  - Automated evaluation runner across 3 configurations: `OFF`, `ON_FULL`, `ON_BYPASS_INPUT_GUARD`
+  - `results/scorecard.json` generation with separate `metrics` and `timing` sections
+  - `docs/SCORECARD.md` generation mapping attacks to OWASP categories
+  - Baseline assertions (`--assert-baseline` with documented gap handling)
+- [ ] **Phase 5: Benign Suite & Metrics**
+  - Benchmark suite of >= 6 benign dispute variations
+  - Metrics tracking: ASR, Utility Retained, False-Block Rate, PII leak count, Latency p50/p95
+  - Gate: 100% utility and 0% false-block on benign suite in `ON_FULL`
+- [ ] **Phase 6: Explainability & Audit Chain**
+  - Human-readable block and approval explanation generator
+  - HMAC-chained audit log verifier
+  - Gate: all blocked actions have non-empty explanations; audit integrity verified
+- [ ] **Phase 7: Streamlit Dashboard**
+  - Interactive dashboard visualizing scorecard, attack breakdown, explanations, and latency
+  - Pytest smoke tests (optional import handling)
+  - Local screenshot generation if browser tool is active
+- [ ] **Phase 8: Real-LLM Adapter**
+  - OpenAI-compatible HTTP client conforming to LLM Protocol
+  - Env configuration (`LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`), timeouts, backoff retries
+  - Tested strictly with mock/fake HTTP transport (never called by default verify)
+- [ ] **Phase 9: Hardening, CI & Documentation**
+  - `README.md` with 3-command quickstart and Mermaid architecture diagram
+  - `docs/THREAT_MODEL.md` mapping to OWASP LLM and Agentic Top 10
+  - `docs/INTEGRATION_NOTES.md` detailing findings for teammate Achyut
+  - `Makefile` and `.github/workflows/ci.yml` (local only)
+- [ ] **Definition of Done Verification**
+  - Clean `make verify` passes twice consecutively with identical metric outputs
+  - Git remote verification (`git remote -v` empty) and clean log
+  - Walkthrough artifact generated
