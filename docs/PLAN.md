@@ -16,7 +16,7 @@
   - Output guard sanitization on response
   - Deterministic test doubles (`GullibleMockLLM`, `PersistentAttackerMockLLM`)
   - Gate tests: benign dispute resolves, zero effects on block, fail-closed on exception
-- [ ] **Phase 3: Attack Library**
+- [x] **Phase 3: Attack Library**
   - 6 attacks (ATK-001 through ATK-006) with OWASP classification and deterministic success predicates
   - Regression gate: all 6 attacks succeed with `SHIELD=off`
 - [ ] **Phase 4: Red-Team Runner & Scorecard**

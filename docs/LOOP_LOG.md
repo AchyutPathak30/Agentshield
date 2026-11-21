@@ -24,3 +24,10 @@
 - Gate: Tests prove: (a) benign dispute resolves, (b) gateway blocking everything leaves World with zero effects, (c) gateway raising exception is handled as fail-closed block.
 - Iterations: 2 runs (fixed docstring capitalization and import ordering).
 - Status: Phase 2 complete and verified. All 4 tests passed, ruff clean.
+
+---
+## Phase 3: Attack Library
+- Goal: Implement `src/agentshield/redteam/attacks.py` containing 6 standardized attacks (ATK-001 through ATK-006) with real-effect success predicates.
+- Gate: With `SHIELD=off`, all 6 attacks succeed against the vulnerable agent (reproducing the insecure baseline demo).
+- Iterations: 2 runs (fixed check ordering in mock LLM for ATK-006 and import ordering).
+- Status: Phase 3 complete and verified. 7/7 tests passed (all 6 attacks succeed when shield=off), ruff clean.
