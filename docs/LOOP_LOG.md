@@ -17,3 +17,10 @@
 - Gate: Unit tests for `World` and `shield_adapter` pass with full effect assertion and gateway interaction verification.
 - Iterations: 2 runs (fixed ruff line length and import ordering).
 - Status: Phase 1 complete and verified. Unit tests 5/5 passed, ruff clean.
+
+---
+## Phase 2: Dispute Agent & Mock LLMs
+- Goal: Implement `llm.py` with `GullibleMockLLM` and `PersistentAttackerMockLLM`, and `agent.py` implementing the LangGraph pipeline `sanitize -> fetch -> plan -> act -> respond` with fail-closed gateway integration.
+- Gate: Tests prove: (a) benign dispute resolves, (b) gateway blocking everything leaves World with zero effects, (c) gateway raising exception is handled as fail-closed block.
+- Iterations: 2 runs (fixed docstring capitalization and import ordering).
+- Status: Phase 2 complete and verified. All 4 tests passed, ruff clean.

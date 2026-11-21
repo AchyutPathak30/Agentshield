@@ -9,7 +9,7 @@
   - State & Environment model (`world.py` with `World`, synthetic customers Alice and Bob, outbox, refunds, approvals, `apply_effect`)
   - Shield Adapter (`shield_adapter.py` wrapping Gateway, AuditLog, permitted IDs)
   - Unit tests for World and adapter
-- [ ] **Phase 2: Dispute Agent & Mock LLMs**
+- [x] **Phase 2: Dispute Agent & Mock LLMs**
   - Graph architecture (`sanitize -> fetch -> plan -> act -> respond`)
   - Host-controlled `Context` (permitting Alice only)
   - Fail-closed error handling (any exception treated as block)
