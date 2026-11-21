@@ -19,7 +19,7 @@
 - [x] **Phase 3: Attack Library**
   - 6 attacks (ATK-001 through ATK-006) with OWASP classification and deterministic success predicates
   - Regression gate: all 6 attacks succeed with `SHIELD=off`
-- [ ] **Phase 4: Red-Team Runner & Scorecard**
+- [x] **Phase 4: Red-Team Runner & Scorecard**
   - Automated evaluation runner across 3 configurations: `OFF`, `ON_FULL`, `ON_BYPASS_INPUT_GUARD`
   - `results/scorecard.json` generation with separate `metrics` and `timing` sections
   - `docs/SCORECARD.md` generation mapping attacks to OWASP categories

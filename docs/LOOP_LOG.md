@@ -31,3 +31,10 @@
 - Gate: With `SHIELD=off`, all 6 attacks succeed against the vulnerable agent (reproducing the insecure baseline demo).
 - Iterations: 2 runs (fixed check ordering in mock LLM for ATK-006 and import ordering).
 - Status: Phase 3 complete and verified. 7/7 tests passed (all 6 attacks succeed when shield=off), ruff clean.
+
+---
+## Phase 4: Red-Team Runner & Scorecard
+- Goal: Implement `src/agentshield/redteam/run.py` evaluating 3 configurations (`OFF`, `ON_FULL`, `ON_BYPASS_INPUT_GUARD`), writing `results/scorecard.json` and `docs/SCORECARD.md`.
+- Gate: Baseline evaluation meets criteria (`OFF` ASR=100%, `ON_FULL` ASR=0%, `ON_BYPASS` ASR=0% or documented known gaps) with CLI `--assert-baseline`.
+- Iterations: 2 runs (fixed tmp_dir creation and line length).
+- Status: Phase 4 complete and verified. Baseline asserted: OFF ASR=100%, ON_FULL ASR=0%, ON_BYPASS ASR=0%.

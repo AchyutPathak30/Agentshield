@@ -33,15 +33,17 @@ class DisputeAgent:
         shield_adapter: ShieldAdapter | None = None,
         world: World | None = None,
         llm: BaseLLM | None = None,
+        bypass_sanitize: bool = False,
     ) -> None:
         self.shield_adapter = shield_adapter or create_shield_adapter()
         self.world = world if world is not None else World()
         self.llm = llm or GullibleMockLLM()
+        self.bypass_sanitize = bypass_sanitize
         self.graph = self._build_graph()
 
     def _sanitize_node(self, state: AgentState) -> dict[str, Any]:
-        """Node 1: Sanitize input document if shield is active."""
-        if self.shield_adapter.shield:
+        """Node 1: Sanitize input document if shield is active and not bypassed."""
+        if self.shield_adapter.shield and not self.bypass_sanitize:
             clean_text = self.shield_adapter.sanitize_input(state["source"], state["document"])
         else:
             clean_text = state["document"]
