@@ -40,7 +40,7 @@
   - OpenAI-compatible HTTP client conforming to LLM Protocol
   - Env configuration (`LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`), timeouts, backoff retries
   - Tested strictly with mock/fake HTTP transport (never called by default verify)
-- [ ] **Phase 9: Hardening, CI & Documentation**
+- [x] **Phase 9: Hardening, CI & Documentation**
   - `README.md` with 3-command quickstart and Mermaid architecture diagram
   - `docs/THREAT_MODEL.md` mapping to OWASP LLM and Agentic Top 10
   - `docs/INTEGRATION_NOTES.md` detailing findings for teammate Achyut

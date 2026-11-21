@@ -3,8 +3,9 @@
 This document tracks findings, architectural gaps, and observations discovered while integrating with the vendored Shield components (`gateway.py`, `input_guard.py`, `output_guard.py`, `audit.py`). Per the project rules, files under `src/agentshield/shield/` are kept unmodified.
 
 ### Finding 1: Package Import Dependencies
-- **Issue**: In `external/Agentshield`, internal module imports rely on either relative imports (`from .output_guard import OutputGuard`) or top-level imports (`from output_guard import OutputGuard`). When imported as a subpackage (`agentshield.shield`), relative imports succeed, but any direct execution from outside requires the package root in `sys.path`.
-- **Status**: Documented. Handled in `shield_adapter.py`.
+- **Observation**: In `external/Agentshield`, internal module imports rely on either relative imports (`from .output_guard import OutputGuard`) or top-level imports (`from output_guard import OutputGuard`).
+- **Impact**: When imported as a subpackage (`agentshield.shield`), relative imports succeed, but running individual scripts directly without package context can fail.
+- **Recommendation for Achyut**: Standardize on package-relative imports (`from .output_guard import OutputGuard`) across all module files.
 
 ### Finding 2: `send_message` Missing `customer_id` Yields Misleading Block Reason
 - **Observation**: In `gateway.py`, line 27 checks:
@@ -15,3 +16,12 @@ This document tracks findings, architectural gaps, and observations discovered w
 ### Finding 3: Structured Error Handling / Machine-Readable `reason_code`
 - **Observation**: `gateway.execute` returns human-readable strings for `reason` (e.g. `'Customer access denied by data policy'`).
 - **Recommendation for Achyut**: Include a structured `reason_code` (e.g. `DATA_POLICY_VIOLATION`, `UNAUTHORIZED_TOOL`, `APPROVAL_REQUIRED`) alongside `reason` for simpler programmatic decision-making and audit telemetry.
+
+### Finding 4: In-Memory `pending` Approvals in `Gateway`
+- **Observation**: `Gateway.pending` is stored in a Python dictionary in memory (`self.pending = {}`).
+- **Impact**: In distributed services, multi-process deployments, or upon agent restart, pending approval tokens are lost.
+- **Recommendation for Achyut**: Store pending approvals with an expiration timestamp directly in the SQLite audit database or an external transactional store.
+
+### Finding 5: Exception Handling Uniformity in `resolve_refund`
+- **Observation**: While `gateway.execute` returns a structured dictionary on failure (`{"decision": "block", "reason": ...}`), `resolve_refund` raises `PermissionError` and `ValueError`.
+- **Recommendation for Achyut**: Provide either a consistent structured response dictionary or document clearly that lifecycle administrative methods intentionally raise exceptions for API gateway layers to catch.

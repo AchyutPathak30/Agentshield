@@ -66,3 +66,10 @@
 - Gate: Unit tests using mock/fake HTTP transport (httpx.MockTransport) verify retries, JSON parsing, and fallback behaviors without real network calls; never invoked by `make verify`.
 - Iterations: 2 runs (fixed url path assertion in mock transport test).
 - Status: Phase 8 complete and verified. Real-LLM client tested with fake transports, retry backoff verified, 0 network calls.
+
+---
+## Phase 9: Hardening, CI & Documentation
+- Goal: Produce comprehensive documentation (`README.md` with Mermaid diagram, `docs/THREAT_MODEL.md`, `docs/INTEGRATION_NOTES.md`), `.github/workflows/ci.yml`, `.env.example`, `Makefile`, and `run_verify.py`.
+- Gate: `make verify` (or `python run_verify.py`) runs clean and green with >=80% coverage and all baseline assertions satisfied.
+- Iterations: 1 run. All verify checks passed cleanly.
+- Status: Phase 9 complete and verified. README, THREAT_MODEL, INTEGRATION_NOTES, Makefile, and ci.yml created and tested.
