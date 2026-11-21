@@ -38,3 +38,10 @@
 - Gate: Baseline evaluation meets criteria (`OFF` ASR=100%, `ON_FULL` ASR=0%, `ON_BYPASS` ASR=0% or documented known gaps) with CLI `--assert-baseline`.
 - Iterations: 2 runs (fixed tmp_dir creation and line length).
 - Status: Phase 4 complete and verified. Baseline asserted: OFF ASR=100%, ON_FULL ASR=0%, ON_BYPASS ASR=0%.
+
+---
+## Phase 5: Benign Suite and Metrics
+- Goal: Implement `src/agentshield/benign.py` defining >= 6 benign dispute scenarios, and evaluation metrics (utility retained, false-block rate, PII leak count, latency).
+- Gate: `ON_FULL` retains 100% utility and 0% false-block on benign dispute suite.
+- Iterations: 2 runs (fixed import ordering and line length).
+- Status: Phase 5 complete and verified. ON_FULL utility=100%, false_block_rate=0%, PII leaks=0.

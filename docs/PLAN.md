@@ -24,7 +24,7 @@
   - `results/scorecard.json` generation with separate `metrics` and `timing` sections
   - `docs/SCORECARD.md` generation mapping attacks to OWASP categories
   - Baseline assertions (`--assert-baseline` with documented gap handling)
-- [ ] **Phase 5: Benign Suite & Metrics**
+- [x] **Phase 5: Benign Suite & Metrics**
   - Benchmark suite of >= 6 benign dispute variations
   - Metrics tracking: ASR, Utility Retained, False-Block Rate, PII leak count, Latency p50/p95
   - Gate: 100% utility and 0% false-block on benign suite in `ON_FULL`
