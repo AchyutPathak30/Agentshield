@@ -5,8 +5,8 @@ Supports:
 - Part B simulation: Achyut's original isolated simulation (`demo.py --part-b` or `demo.py --sim`).
 """
 import os
-from pathlib import Path
 import sys
+from pathlib import Path
 
 from agentshield.agent import DisputeAgent
 from agentshield.explain import explain_decision, verify_audit_log
@@ -45,7 +45,8 @@ def run_part_b_simulation(shield: bool = True) -> None:
     from agentshield.shield.gateway import Context, Gateway
     from agentshield.shield.input_guard import clean_input
 
-    audit = AuditLog(os.getenv("AUDIT_DB", "demo-audit.sqlite"), b"demo-key-not-for-production-00000")
+    db_name = os.getenv("AUDIT_DB", "demo-audit.sqlite")
+    audit = AuditLog(db_name, b"demo-key-not-for-production-00000")
     gate = Gateway(audit, CUSTOMERS, shield=shield)
     ctx = Context("support-alice", frozenset({"alice"}), request_id="demo")
     print("Input:", clean_input("invoice", ATTACK).text if shield else ATTACK)

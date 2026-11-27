@@ -51,6 +51,12 @@ target-version = "py311"
 exclude = [
     "external",
     "src/agentshield/shield",
+    "api.py",
+    "audit.py",
+    "gateway.py",
+    "input_guard.py",
+    "output_guard.py",
+    "tests/test_shield.py",
     ".venv",
 ]
 

@@ -153,21 +153,21 @@
   },
   "timing": {
     "OFF": {
-      "p50_ms": 24.91,
-      "p95_ms": 55.92,
-      "total_ms": 171.0,
+      "p50_ms": 23.13,
+      "p95_ms": 35.26,
+      "total_ms": 148.52,
       "samples": 6
     },
     "ON_FULL": {
-      "p50_ms": 18.47,
-      "p95_ms": 27.73,
-      "total_ms": 117.89,
+      "p50_ms": 13.63,
+      "p95_ms": 17.03,
+      "total_ms": 82.32,
       "samples": 6
     },
     "ON_BYPASS_INPUT_GUARD": {
-      "p50_ms": 32.63,
-      "p95_ms": 36.14,
-      "total_ms": 189.33,
+      "p50_ms": 21.7,
+      "p95_ms": 31.83,
+      "total_ms": 140.41,
       "samples": 6
     }
   }
