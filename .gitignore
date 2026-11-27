@@ -4,6 +4,7 @@ __pycache__/
 *.py[cod]
 *$py.class
 *.sqlite
+*.sqlite3
 *.db
 .pytest_cache/
 .ruff_cache/
@@ -13,3 +14,4 @@ dist/
 build/
 *.egg-info/
 .DS_Store
+demo_audit/

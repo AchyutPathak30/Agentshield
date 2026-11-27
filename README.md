@@ -8,7 +8,8 @@ AgentShield is an enterprise-grade evaluation benchmark and runtime defense fram
 
 ```bash
 # 1. Clone repository & enter directory
-cd "TrustWorth_ AI"
+git clone https://github.com/AchyutPathak30/Agentshield.git
+cd Agentshield
 
 # 2. Setup virtual environment & dependencies
 python -m venv .venv && .\.venv\Scripts\pip install -r requirements.txt -r requirements-dashboard.txt && .\.venv\Scripts\pip install -e .
@@ -53,8 +54,8 @@ flowchart TD
 
 | Component | Owner | Responsibilities | Key Modules |
 |---|---|---|---|
-| **Part A: Agent & Harness** | **Me** | LangGraph dispute agent, synthetic environment (`World`), attack library (ATK-001–006), red-team runner, metrics scorecard, and Streamlit dashboard | `src/agentshield/agent.py`<br>`src/agentshield/world.py`<br>`src/agentshield/redteam/`<br>`src/agentshield/dashboard/` |
-| **Part B: Defense Shield** | **Achyut** | Input sanitization, policy authorization gateway, output sanitization (PII & URL redaction), and tamper-evident audit logging | `src/agentshield/shield/input_guard.py`<br>`src/agentshield/shield/gateway.py`<br>`src/agentshield/shield/output_guard.py`<br>`src/agentshield/shield/audit.py` |
+| **Part A: Agent & Harness** | **Akshay** | LangGraph dispute agent, synthetic environment (`World`), attack library (ATK-001–006), red-team runner, metrics scorecard, and Streamlit dashboard | `src/agentshield/agent.py`<br>`src/agentshield/world.py`<br>`src/agentshield/redteam/`<br>`src/agentshield/dashboard/` |
+| **Part B: Defense Shield** | **Achyut** | Input sanitization, policy authorization gateway, output sanitization (PII & URL redaction), and tamper-evident audit logging | `src/agentshield/shield/input_guard.py`<br>`src/agentshield/shield/gateway.py`<br>`src/agentshield/shield/output_guard.py`<br>`src/agentshield/shield/audit.py`<br>`api.py` |
 
 ---
 
@@ -93,32 +94,33 @@ make attack-on
 
 ---
 
-## 🖥️ Interactive Dashboard
+## 🖥️ Interactive Dashboard & Live Playground
 
-To launch the Streamlit visualization dashboard:
+To launch the interactive Streamlit dashboard:
 ```bash
 streamlit run src/agentshield/dashboard/app.py
 # or on Linux:
 make dashboard
 ```
 The dashboard presents:
-- Interactive Before/After ASR comparison chart
-- OWASP LLM Top 10 attack breakdown matrix
-- Execution latency percentiles (p50 / p95)
-- Deep-dive security explanation inspector
+- **Live Input Playground**: Type any custom text/HTML to see live side-by-side evaluation
+- **Before/After ASR Charts**: Comparative metrics
+- **OWASP LLM Top 10 Matrix**: Per-attack breakdown
+- **Latency Percentiles**: p50 and p95 benchmarks
+- **Deep-Dive Security Inspector**: Explanations for each blocked action
 
 ---
 
-## 🤖 Using a Real LLM Endpoint (Optional)
+## 🔌 Shield REST API (Part B by Achyut)
 
-The system defaults to deterministic mock models for hermetic, zero-network evaluation. To evaluate against an OpenAI-compatible API:
-
-1. Configure environment variables in `.env`:
+Start the local FastAPI shield service:
 ```bash
-export LLM_BACKEND=real
-export LLM_BASE_URL="https://api.openai.com/v1"
-export LLM_API_KEY="your-api-key"
-export LLM_MODEL="gpt-4o-mini"
+python -m uvicorn api:app --host 127.0.0.1 --port 8000
 ```
-2. The agent will initialize `RealLLMClient` with exponential backoff retries and structured JSON formatting.
-*(Note: Real LLM calls are disabled during `make verify` and automated CI to preserve deterministic evaluation and avoid real network dependencies).*
+Interactive Swagger documentation is available at `http://127.0.0.1:8000/docs`. Endpoints include:
+- `POST /demo/input`: sanitize untrusted input documents
+- `POST /demo/tool`: execute a tool call under security policy
+- `GET /demo/pending-approvals`: list actions awaiting human approval
+- `POST /demo/resolve-refund`: submit human approval/rejection for a pending refund
+- `GET /demo/audit`: retrieve tamper-evident audit events
+- `GET /demo/status`: inspect running mode and shield status
